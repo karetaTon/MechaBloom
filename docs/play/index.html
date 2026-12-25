@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1c2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MechaBloom">
+<title>MechaBloom · Evolution</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon192.png" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="touch180.png">
+<style>@font-face{font-family:Pixel;src:url(pixel.ttf);font-display:swap}
+@font-face{font-family:Outfit;src:url(outfit.ttf);font-display:swap}
+:root{color-scheme:dark;--a:#64f1bc;--y:#ffce59;--text:#fff7dc;--base:#132939;--ink:#0c1c2a;--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{width:100%;height:100%;overflow:hidden;margin:0;overscroll-behavior:none;background:var(--ink);font:17px/1.35 Outfit,system-ui,sans-serif;color:var(--text);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+img{image-rendering:pixelated}
+#stage,#status,#rotate{position:fixed;inset:0;display:grid;place-items:center}
+#stage{top:var(--t);bottom:var(--b);left:var(--l);right:var(--r)}
+canvas{display:block;touch-action:none;outline:0;max-width:100%;max-height:100%;aspect-ratio:16/9}
+#rotate,#status{background:linear-gradient(180deg,#0d193768,#0d29329c 65%,#0b1927c9),url(sky.png) center/cover,#173c49;image-rendering:pixelated;text-align:center;padding:var(--t) var(--r) var(--b) var(--l);isolation:isolate;touch-action:none}
+#rotate::before,#status::before{content:"";position:absolute;inset:0;z-index:-1;background:url(bank.png) center bottom / cover no-repeat;opacity:.72}
+#status{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.sprout{width:clamp(54px,12vmin,92px);animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 0 #09223655)}
+.brand{font:800 clamp(32px,9vmin,78px)/1 Pixel,monospace;text-shadow:0 .08em #091422,-.03em 0 #091422,.03em 0 #091422,0 -.03em #091422}
+b{color:var(--a)}
+.edition{display:inline-block;font:700 clamp(12px,2.7vmin,20px)/1.2 Pixel,monospace;color:var(--a);letter-spacing:.28em;padding:5px 9px 5px 13px;background:var(--ink);margin-top:12px;border:2px solid #458c84;border-radius:4px}
+.loading{margin:clamp(18px,5vh,52px) auto 0;width:min(78vw,382px)}
+progress{width:92%;height:16px;border:3px solid var(--ink);background:var(--base);accent-color:var(--y);border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--base)}
+progress::-webkit-progress-value{background:var(--y)}
+#phase,#portraitInfo{margin:8px auto;font-size:clamp(15px,3.8vmin,20px);color:var(--text);text-shadow:1px 2px 3px #001c23}
+#rotate{display:none;overflow:auto;touch-action:pan-y}
+.rot-body{width:min(90%,420px);text-align:center;padding:12px 0}
+#rotate .brand{font-size:clamp(31px,11vw,57px)}
+#rotate .sprout{width:74px}
+.phone{display:block;margin:clamp(22px,6vh,60px) auto 0;width:88px;color:var(--y);filter:drop-shadow(1px 3px #173641)}
+h1{font:700 clamp(26px,7vw,34px)/1.1 Pixel,monospace;margin:16px auto;text-shadow:1px 3px #0e2732}
+#portraitInfo{min-height:44px;width:90%}
+button{color:var(--text);background:#264059;border:2px solid #50708a;font:600 16px Outfit,system-ui,sans-serif;border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;box-shadow:0 3px #081723;touch-action:manipulation}
+button:hover,button:focus-visible{border-color:var(--a)}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.55;cursor:default}
+#portraitApp,#install,#export,#apply,#update,#retry{background:var(--y);border-color:#ffe69f;color:#112336}
+#portraitApp{padding:10px 24px;font:700 19px Pixel,monospace;min-height:50px}
+#toast{position:fixed;left:50%;bottom:calc(var(--b) + 10px);transform:translateX(-50%);background:var(--ink);color:var(--a);border:1px solid #458f83;border-radius:9px;padding:6px 14px;max-width:85vw;text-align:center;font-size:14px;pointer-events:none}
+dialog{background:var(--base);color:var(--text);border:2px solid #497780;border-radius:16px;box-shadow:0 6px 0 #041723;width:min(calc(100vw - var(--l) - var(--r) - 24px),820px);max-width:100%;max-height:calc(100% - var(--t) - var(--b) - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#071220d9}
+header{display:flex;gap:12px;align-items:center;padding:10px 18px;background:var(--ink);position:sticky;top:0;z-index:2}
+header img{width:40px}
+h2,h3{font:700 24px Pixel,monospace;margin:0}
+h3{font-size:20px;color:var(--a)}
+.close{margin-left:auto;width:44px;font:600 28px/1 Outfit;padding:0}
+.content{padding:16px 22px 18px}
+.panes{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.panes section+section{padding-left:22px;border-left:1px solid #385366}
+p{margin:8px 0 14px;color:#d0e4e6}
+.note,#gestureNote{font-size:14px;color:#a9c8d3;margin:14px 0 4px;overflow-wrap:anywhere}
+.row,.offline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.offline{border-radius:9px;background:var(--ink);padding:11px 15px;margin-bottom:16px;font-size:15px}
+.offline button{margin-left:auto}
+#led{width:10px;height:10px;border-radius:50%;background:var(--y)}
+#led.ready{background:var(--a);box-shadow:0 0 9px #67ffc27a}
+#review,#message{font-size:15px;color:var(--y);margin-top:12px}
+#message:empty{display:none}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (orientation:portrait){body:not(.failed) #rotate{display:grid}.panes{grid-template-columns:1fr;gap:15px}.panes section+section{padding:16px 0 0;border-left:none;border-top:1px solid #385366}.content{padding:13px 15px 20px}h2{font-size:21px}}
+@media(max-height:500px){header{padding:6px 14px}header img{width:32px}.content{padding:12px 17px}.offline{padding:7px 12px;margin-bottom:11px}body{font-size:15px}.panes{gap:16px}#gestureNote,.note{margin-top:10px}.panes section+section{padding-left:15px}.row button{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="MechaBloom"></canvas>
+  <div id="status">
+    <img class="sprout" src="sprout.png" alt="">
+    <div class="brand">MECHA<b>BLOOM</b></div>
+    <div class="edition" data-t="edition">EVOLUCIÓN</div>
+    <div class="loading"><progress id="progress" max="1"></progress><p id="phase" role="status">Cargando…</p></div>
+    <button id="retry" hidden data-t="retry"></button>
+    <noscript>Activa JavaScript para jugar. Enable JavaScript to play.</noscript>
+  </div>
+</main>
+<section id="rotate">
+ <div class="rot-body">
+   <img class="sprout" src="sprout.png" alt="">
+   <div class="brand">MECHA<b>BLOOM</b></div>
+   <div class="edition" data-t="edition">EVOLUCIÓN</div>
+   <svg class="phone" viewBox="0 0 94 74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <rect x="11" y="25" width="72" height="41" rx="8"/><path d="M75 41v9M16 13Q37 -5 62 12M53 14l11-1-2-10"/>
+   </svg>
+   <h1 data-t="rotate"></h1>
+   <p id="portraitInfo"></p>
+   <button id="portraitApp" data-t="app"></button>
+ </div>
+</section>
+<div id="toast" role="status" hidden></div>
+<dialog id="panel" aria-labelledby="heading">
+ <header><img src="sprout.png" alt=""><h2 id="heading" data-t="app"></h2>
+  <button class="close" id="close" aria-label="Cerrar">×</button></header>
+ <div class="content">
+  <section class="offline"><span id="led"></span><strong id="offlineText" aria-live="polite"></strong>
+   <button hidden id="update" data-t="update"></button><button hidden id="recheck" data-t="retry"></button>
+  </section>
+  <div class="panes">
+  <section>
+   <h3 id="installTitle"></h3>
+   <p id="steps"></p><button id="install" hidden data-t="install"></button>
+   <p id="gestureNote" data-t="gestures"></p>
+  </section>
+  <section id="saves">
+   <h3 data-t="backup"></h3>
+   <p id="saveHelp"></p>
+   <div class="row"><button id="export" data-t="export"></button><button id="import" data-t="import"></button></div>
+   <input type="file" id="choose" hidden multiple>
+   <p class="note" data-t="pc"></p>
+   <div id="review" hidden>
+    <p id="summary"></p>
+    <div class="row"><button id="apply" data-t="restore"></button><button id="cancel" data-t="cancel"></button></div>
+   </div>
+   <p role="status" id="message"></p>
+   <button id="undo" data-t="undo" hidden></button>
+  </section>
+  </div>
+ </div>
+</dialog>
+<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5370016, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
+<script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'),panel=$('panel'),stage=$('stage'),portrait=matchMedia('(orientation:portrait)');
+const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const params=new URLSearchParams(location.search);
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const dictionary={
+  edition:['EVOLUCIÓN','EVOLUTION'],
+  app:['App y partidas','App and saves'],
+  rotate:['Gira el móvil para jugar','Turn your phone to play'],
+  retry:['Reintentar','Retry'], close:['Cerrar','Close'],
+  install:['Instalar MechaBloom','Install MechaBloom'],
+  installed:['MechaBloom instalado','MechaBloom installed'],
+  ready:['Listo para jugar sin conexión','Ready to play offline'],
+  saving:['Guarda una copia en Archivos o importa tu partida de otro dispositivo.','Save a copy to Files or import a game from another device.'],
+  titleOnly:['Para importar una partida, vuelve a la pantalla de inicio desde Ajustes.','To import a save, use Settings to return to the title screen.'],
+  pc:['Admite una copia .mbsave o los archivos de PC profile-1.dat y, si tienes una partida en curso, battle-1.dat juntos.','Select one .mbsave backup or your PC profile-1.dat together with battle-1.dat for an active run.'],
+  downloading:['Descargando para jugar sin conexión','Downloading for offline play'],
+  verifying:['Preparando la partida…','Preparing the game…'],
+  unavailable:['Sin copia local. Necesitas conexión.','No offline copy. Connection required.'],
+  unsupported:['Este navegador requiere conexión. Usa Safari o Chrome con HTTPS.','This browser needs a connection. Use Safari or Chrome over HTTPS.'],
+  backup:['Tus partidas','Your saves'], export:['Exportar','Export'], import:['Importar','Import'],
+  restore:['Sustituir y abrir','Replace and open'], cancel:['Cancelar','Cancel'], undo:['Recuperar copia anterior','Restore previous backup'],
+  update:['Actualizar','Update'], updated:['Hay una actualización en App y partidas.','Update available in App and saves.'],
+  gestures:['Arrastra para moverte. Toca una carta y luego el césped. Usa dos dedos para el zoom. Acércate a una planta dañada y mantén pulsada la llave.','Drag to move. Tap a card and then grass. Pinch to zoom. Move close to a damaged plant and hold the wrench.'],
+  safari:['En Safari pulsa Compartir, Añadir a pantalla de inicio y Añadir. Abre el icono con conexión la primera vez.','In Safari, tap Share, Add to Home Screen, then Add. Launch once from the icon while online.'],
+  browser:['Abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.','Use your browser menu to Install app or Add to Home Screen.'],
+  local:['La partida se guarda en este dispositivo. Exporta una copia antes de borrar los datos de la app.','Saves are stored on this device. Export a copy before clearing app data.'],
+  saved:['Copia preparada. Guárdala en Archivos.','Backup ready. Save it to Files.'],
+  bad:['La copia no es válida para esta versión. Tu partida sigue intacta.','This save is not valid for this version. Your game is unchanged.'],
+  storage:['No se puede guardar en este navegador. Exporta una copia antes de cerrar.','Browser storage unavailable. Export a copy before closing.'],
+  rename:['Nombre del mazo','Deck name'],
+  intro:['Conecta el dispositivo para terminar la primera descarga.','Connect to finish the initial download.'],
+  failure:['No se ha podido abrir el juego. Comprueba tu conexión y que WebGL 2 esté disponible.','Could not start. Check your connection and WebGL 2 support.']
+};
+const profileKey='mb:user://profile-1.dat',battleKey='mb:user://battle-1.dat',previous='mb:previous-backup';
+const memory=new Map();
+let english=false,network='verifying',registration,installer,toastId,gameReady=false,loaded=false;
+let callback,validate,review,info,updating=false,readyToExport=false,percent=0,atTitle=true,problem=false;
+function tr(key){return dictionary[key][english?1:0]}
+function notify(text){
+  $('toast').textContent=text;
+  $('toast').hidden=false;
+  clearTimeout(toastId);
+  toastId=setTimeout(()=>$('toast').hidden=true,3800);
+}
+function setLanguage(en){
+  english=!!en;
+  if(gameReady)try{localStorage.setItem('mb:language',english?'en':'es')}catch{}
+  document.documentElement.lang=english?'en':'es';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+  $('close').ariaLabel=tr('close');
+  refresh();
+}
+function refresh(){
+  $('installTitle').textContent=tr(standalone?'installed':'install');
+  $('steps').textContent=tr(standalone?'local':ios?'safari':'browser');
+  $('install').hidden=!installer||standalone;
+  $('led').classList.toggle('ready',network==='ready');
+  $('update').hidden=!registration?.waiting;
+  $('recheck').hidden=network!=='unavailable'||!$('update').hidden;
+  const msg=tr(network)+(network==='downloading'?' · '+percent+' %':'');
+  $('portraitInfo').textContent=problem?tr('storage'):msg;
+  $('offlineText').textContent=msg;
+  $('export').disabled=!readyToExport;
+  $('import').disabled=!gameReady||!atTitle||problem;
+  $('undo').hidden=!gameReady||!atTitle||problem||!read(previous);
+  $('saveHelp').textContent=tr(problem?'storage':atTitle?'saving':'titleOnly');
+}
+function setStatus(key){
+  const was=network;
+  network=key;
+  refresh();
+  if(!loaded) $('phase').textContent=key==='ready'?tr('verifying'):tr(key);
+  if(was!==key&&loaded&&key==='ready') notify(tr(key));
+}
+function fit(){
+  const ratio=Math.min(stage.clientWidth/1280,stage.clientHeight/720);
+  canvas.style.width=Math.floor(1280*ratio)+'px';
+  canvas.style.height=Math.floor(720*ratio)+'px';
+}
+new ResizeObserver(fit).observe(stage);
+window.addEventListener('resize',fit);
+window.visualViewport?.addEventListener('resize',fit);
+fit();
+
+function read(key){
+  if(memory.has(key)) return memory.get(key);
+  try{return localStorage.getItem(key)}catch{return null}
+}
+function warnStorage(){
+  if(!problem){problem=true;notify(tr('storage'));refresh()}
+}
+function store(key,value){
+  memory.set(key,value);
+  if(key===profileKey){readyToExport=true;$('export').disabled=false}
+  try{localStorage.setItem(key,value);return true}catch{warnStorage();return false}
+}
+function erase(key){
+  memory.set(key,null);
+  try{localStorage.removeItem(key)}catch{warnStorage()}
+}
+function pause(){ if(callback) callback('pause') }
+function resetReview(){
+  review=null;info=null;$('review').hidden=true;
+  $('message').textContent='';
+}
+function openPanel(en){
+  setLanguage(en);
+  resetReview();
+  panel.scrollTop=0;
+  if(!panel.open)panel.showModal();
+  if(registration&&!registration.waiting) registration.update().catch(()=>{});
+}
+function focusGame(){
+  if(!panel.open&&!portrait.matches)canvas.focus({preventScroll:true});
+}
+$('close').onclick=()=>panel.close();
+panel.onclose=()=>{resetReview();focusGame()};
+$('portraitApp').onclick=()=>openPanel(english);
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault();installer=e;refresh() });
+window.addEventListener('appinstalled',()=>{installer=null;refresh()});
+$('install').onclick=async()=>{
+  if(!installer)return;
+  const prompt=installer;installer=null;
+  try{await prompt.prompt();await prompt.userChoice}finally{refresh()}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('pagehide',pause);
+portrait.addEventListener('change',()=>{if(portrait.matches)pause();else focusGame()});
+canvas.addEventListener('touchcancel',()=>callback?.('cancel'),{capture:true});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>{if(!panel.open)e.preventDefault()},{passive:false});
+
+window.mechaApp={
+  touch:navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
+  startEnglish:params.get('lang')==='en',
+  read,store,erase,setLanguage,openPanel,
+  allowRestore(allowed){
+    atTitle=allowed;
+    if(!allowed)resetReview();
+    refresh();
+  },
+  connectGame(events,check,en){
+    callback=events;validate=check;gameReady=true;
+    readyToExport=!!read(profileKey);
+    setLanguage(en);
+    if(params.get('install')==='1'&&!standalone) openPanel(en);
+    if(portrait.matches||document.hidden)pause();
+  },
+  renameDeck(value,en){
+    setLanguage(en);
+    const input=window.prompt(tr('rename'),value);
+    callback('rename',input===null?value:input);
+  },
+  validated(level,wave){info={level,wave}}
+};
+
+// The browser and the native game use the same Godot variants. Desktop files
+// add a four-byte little-endian length. No save data is sent to the server.
+function snapshot(){
+  return {format:'MechaBloom',version:1,profile:read(profileKey),battle:read(battleKey)};
+}
+$('export').onclick=()=>{
+  const data=snapshot();
+  if(!data.profile)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/octet-stream'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='MechaBloom-'+new Date().toISOString().slice(0,10)+'.mbsave';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $('message').textContent=tr('saved');
+};
+async function nativeFile(file){
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(bytes.length<8 || new DataView(bytes.buffer).getUint32(0,true)!==bytes.length-4)throw Error();
+  let raw='';
+  for(let i=4;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  return btoa(raw);
+}
+function checkVariant(data,kind){
+  if(typeof data!=='string'||data.length>5000000||data.length<16||atob(data).charCodeAt(0)!==kind)throw Error();
+}
+function validateBackup(data){
+  resetReview();
+  if(!gameReady||!atTitle||problem||data.format!=='MechaBloom'||data.version!==1)throw Error();
+  checkVariant(data.profile,27);
+  if(data.battle!==null)checkVariant(data.battle,28);
+  validate(data.profile,data.battle||'');
+  if(!info)throw Error();
+  review=data;
+  const wave=info.wave<0?(english?'no active run':'sin partida activa'):(english?'wave ':'oleada ')+info.wave;
+  $('summary').textContent=english?
+    'Adventure '+info.level+' · '+wave+'. Replace local progress? A copy will be kept.':
+    'Aventura '+info.level+' · '+wave+'. ¿Sustituir el progreso local? Se guardará una copia.';
+  $('review').hidden=false;
+  $('review').scrollIntoView({block:'nearest'});
+}
+$('import').onclick=()=>{resetReview();$('choose').click()};
+$('cancel').onclick=resetReview;
+$('undo').onclick=()=>{try{validateBackup(JSON.parse(read(previous)))}catch{$('message').textContent=tr('bad')}};
+$('choose').onchange=async e=>{
+  const files=Array.from(e.target.files);e.target.value='';
+  if(!files.length)return;
+  try{
+    if(files.length>2||files.reduce((sum,f)=>sum+f.size,0)>5000000)throw Error();
+    const profile=files.find(f=>f.name==='profile-1.dat');
+    if(profile){
+      const battle=files.find(f=>f.name==='battle-1.dat');
+      if(files.length===2&&!battle)throw Error();
+      const p=await nativeFile(profile);
+      validateBackup({format:'MechaBloom',version:1,profile:p,battle:battle?await nativeFile(battle):null});
+    }else if(files.length===1)validateBackup(JSON.parse(await files[0].text()));
+    else throw Error();
+  } catch { $('message').textContent=tr('bad') }
+};
+function commit(data){
+  localStorage.setItem(profileKey,data.profile);
+  if(data.battle===null)localStorage.removeItem(battleKey);
+  else localStorage.setItem(battleKey,data.battle);
+}
+$('apply').onclick=()=>{
+  if(!review||!atTitle||problem)return;
+  const old=snapshot();
+  try{
+    if(!old.profile)throw Error();
+    localStorage.setItem(previous,JSON.stringify(old));
+    commit(review);
+  }catch{
+    try{if(old.profile)commit(old)}catch{}
+    $('message').textContent=tr('storage');return;
+  }
+  // Avoid overwriting the restored slot in the outgoing page's pagehide callback.
+  callback=null;review=null;location.replace('./');
+};
+
+let firstBoot,resolveBoot;
+firstBoot=new Promise(resolve=>resolveBoot=resolve);
+let refreshed=false;
+function reloadVersion(){
+  if(refreshed)return;
+  refreshed=true;
+  location.replace('./');
+}
+$('update').onclick=()=>{
+  if(registration?.waiting){
+    pause();updating=true;
+    registration.waiting.postMessage('apply');
+  }
+};
+$('retry').onclick=()=>location.reload();
+$('recheck').onclick=async()=>{
+  if(!navigator.onLine){$('message').textContent=tr('intro');return}
+  // Only retry a missing or incomplete install. Never unregister a working cache.
+  try{
+    if(registration&&!registration.waiting)await registration.unregister();
+    location.reload();
+  }catch{$('message').textContent=tr('unavailable')}
+};
+async function prepare(){
+  if(!window.isSecureContext||!('serviceWorker' in navigator)){
+    setStatus('unsupported');return;
+  }
+  const sw=navigator.serviceWorker;
+  sw.addEventListener('controllerchange',()=>{
+    if(updating){reloadVersion();return}
+    sw.controller?.postMessage('inspect');
+    if(sw.controller)resolveBoot();
+  });
+  sw.addEventListener('message',e=>{
+    if(!e.source||new URL(e.source.scriptURL).pathname!==new URL('./sw.js',location.href).pathname)return;
+    const m=e.data;
+    if(m.kind==='progress'&&!sw.controller){
+      percent=Math.min(100,Math.floor(m.done/m.total*100));
+      $('progress').value=m.done/m.total;
+      setStatus('downloading');
+      $('phase').textContent=tr('downloading')+' · '+percent+' %';
+    }
+    if(m.kind==='ready'){setStatus('ready');if(sw.controller)resolveBoot()}
+    if((m.kind==='failed'&&!sw.controller)||m.kind==='incomplete'){
+      setStatus('unavailable');resolveBoot();
+    }
+  });
+  const active=sw.controller;
+  if(active)active.postMessage('inspect');
+  try{
+    registration=await sw.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    function watch(){
+      const worker=registration.installing;
+      if(!worker)return;
+      worker.addEventListener('statechange',()=>{
+        if(worker.state==='installed'&&sw.controller){
+          refresh();notify(tr('updated'));
+        }
+        if(worker.state==='redundant'&&!sw.controller){setStatus('unavailable');resolveBoot()}
+      });
+    }
+    registration.addEventListener('updatefound',watch);
+    watch();refresh();
+    if(registration.waiting)notify(tr('updated'));
+    if(!sw.controller){
+      setStatus('downloading');
+      await Promise.race([firstBoot,sw.ready.then(()=>{sw.controller?.postMessage('inspect')})]);
+    }
+  }catch{
+    if(!sw.controller)setStatus('unavailable');
+  }
+}
+function fail(err){
+  console.error(err);
+  $('status').hidden=false;
+  $('progress').hidden=true;
+  $('phase').textContent=tr(navigator.onLine?'failure':'intro');
+  $('retry').hidden=false;
+  document.body.classList.add('failed');
+}
+async function start(){
+  setLanguage(read('mb:language')==='en'||params.get('lang')==='en');
+  const preparing=prepare();
+  if(!navigator.serviceWorker?.controller){
+    // A stalled registration must never stop online play.
+    await Promise.race([preparing,new Promise(resolve=>setTimeout(resolve,90000))]);
+  }
+  $('progress').removeAttribute('value');
+  $('phase').textContent=tr('verifying');
+  await new Promise((ok,err)=>{
+    const lib=document.createElement('script');
+    lib.onload=ok;lib.onerror=err;lib.src='index.js';document.head.append(lib);
+  });
+  if(Engine.getMissingFeatures({threads:false}).length)throw Error('WebGL 2 / WASM');
+  const engine=new Engine(gameConfig);
+  await engine.startGame({canvas,canvasResizePolicy:0,onProgress:(done,total)=>{
+    if(total>0)$('progress').value=done/total;
+  }});
+  loaded=true;
+  $('status').hidden=true;
+  fit();focusGame();
+  if(network!=='verifying')notify(tr(network));
+}
+start().catch(fail);
+})();
+</script>
+</body></html>

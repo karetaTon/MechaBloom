@@ -1,0 +1,421 @@
+MECHABLOOM   /   ALFA 0.5.0   ·   EVOLUCIÓN
+
+En la plaza abre Mi perfil. Cambia las tres plantas del escaparate,
+el marco, el paisaje y los efectos. Los trofeos junto al museo se
+encienden con una victoria y al llegar a la oleada 10 de cada modo
+infinito. En Ajustes > Controles puedes activar las cifras de daño,
+limitar a 30 FPS y cambiar el lado y el tamaño del joystick.
+
+Toca una planta desplegada y abre Ficha. Verás daño efectivo, bajas y
+rayos generados por esa planta desde esta versión. Los poderes globales
+no cuentan. Especie conserva el comportamiento habitual. También puedes
+elegir primero, último, mayor vida actual o disparar solo a jefes.
+Si aplicas frío antes de electricidad, el segundo golpe gana un 24 %.
+Veneno y fuego suman un 30 %. Electricidad y sismo suman un 28 %.
+Los enemigos 5, 17 y 34 resisten fuego, 11, 18 y 33 resisten frío y
+6, 20 y 32 resisten electricidad. Reciben un 35 % menos de ese daño.
+Los números corresponden a los identificadores internos del bestiario.
+
+JARDÍN INFINITO
+Las plantas alcanzan el nivel 10. Los niveles 6 a 10 consumen cada vez
+más energía. El premio de fin de oleada se limita a 205 rayos y desde
+la 31 las bajas normales dan 3. Tu saldo anterior se mantiene.
+En una oleada abre Poderes arriba a la derecha. Cada poder se permite
+una vez por oleada. Pulso polar cuesta 420, Regeneración cuesta 650 y
+Sobrecarga cuesta 850. Cada 15 oleadas se alternan vendaval, blindados y
+doble jefe. A partir de la 30 aparecen corredores y escuderos con armadura
+regenerativa. Los jefes llaman refuerzos y aceleran al perder vida.
+
+El autoguardado de combate se realiza cada cinco segundos y al pasar
+a segundo plano en móvil. Hay una sola ranura por instalación. Para
+mover el progreso desde otra web usa Exportar en la anterior e Importar
+en la nueva. En Android puedes usar la misma PWA o el APK de prueba
+para ARM64. El APK tiene guardado independiente y firma de desarrollo.
+En iPhone usa la PWA en Safari. No necesita una cuenta de desarrollador.
+
+EDICIÓN WEB INSTALABLE   ·   PWA
+Abre el enlace del juego en Safari en tu iPhone o iPad. Pulsa Compartir,
+Añadir a pantalla de inicio y Añadir. Si aparece «Abrir como app web»,
+déjalo activado. En Android usa Instalar aplicación desde el navegador.
+No hace falta Xcode ni una cuenta de desarrollador.
+
+Abre MechaBloom desde el icono con conexión la primera vez. Descargará
+unos 45 MB. En «App y partidas» comprueba que aparezca «Listo para jugar
+sin conexión». Al girar el móvil en horizontal verás el juego completo.
+En vertical puedes consultar la descarga y tus copias. Para actualizar,
+vuelve a conectarte y pulsa Actualizar cuando aparezca en ese panel.
+
+Arrastra para caminar o usa el joystick. Toca un edificio para entrar.
+En combate, toca una carta y luego una casilla de césped. También puedes
+arrastrar sobre el mapa con la carta seleccionada y soltar para plantar.
+Toca la carta de nuevo para cancelar. Separa o junta dos dedos para el
+zoom y desplázalos para mover la cámara. Toca el minimapa para volver.
+Acércate a una planta dañada y mantén pulsada la llave de la derecha.
+La reparación cuesta los mismos rayos que en PC. Si pasas a otra app
+o giras en vertical durante el combate, la partida se pone en pausa.
+
+Tus datos son locales. Safari y la app instalada pueden tener partidas
+distintas. Usa el icono instalado para importar tu partida. Si vienes
+del PC, guarda y cierra el juego, copia profile-1.dat y, para conservar
+la oleada actual, battle-1.dat de la misma partida a Archivos del móvil.
+Las rutas de PC figuran al final de esta guía. En la pantalla inicial
+pulsa App y partidas > Importar y selecciona ambos a la vez. Comprueba
+la oleada antes de confirmar. Pulsa JUGAR y Continuar desde la plaza.
+Si importas solo el perfil, se sustituye también la partida en curso.
+
+Para volver a la portada usa Ajustes > Guardar e ir a inicio. En App y
+partidas, Exportar crea una copia .mbsave con todo el progreso y la
+partida activa. Puedes importarla en otro navegador o recuperar la copia
+anterior a la última importación. No hay sincronización automática.
+Guarda una copia en Archivos antes de desinstalar o borrar datos. El
+sistema puede liberar la descarga local si necesita espacio. En ese
+caso, abre el juego con conexión para descargarlo de nuevo.
+
+LINUX   ·   REVISIÓN R1
+Extrae todo el ZIP en una carpeta nueva. Conserva la subcarpeta motor.
+Abre MechaBloom.x86_64 para jugar con sonido. Si se cierra al iniciarse,
+abre MechaBloom-Seguro.x86_64. Este modo usa renderizado por software
+con Mesa, 960 × 540, hasta 30 FPS y sin sonido. Vuelve al ejecutable
+normal para recuperar el sonido. Las preferencias se conservan.
+Si detecta un fallo al abrir el juego con doble clic, el lanzador
+intenta iniciar el modo seguro una sola vez.
+
+Si al descomprimir se pierden los permisos de ejecución, abre una
+terminal en la carpeta del juego y ejecuta estas dos líneas.
+  chmod +x MechaBloom*.x86_64 motor/MechaBloom.x86_64
+  ./MechaBloom-Seguro.x86_64
+
+El registro MechaBloom-inicio.log se crea junto a los ejecutables si
+la carpeta admite escritura. Para leerlo desde esa misma terminal usa
+  tail -n 40 MechaBloom-inicio.log
+
+Los dos modos usan tu guardado habitual. Antes de cargar los archivos
+de perfil y partida, el juego intenta guardar una copia local de cada
+uno con el sufijo .before-linux-r1. El primer respaldo se conserva.
+Esta edición de Linux se ha compilado con Godot 4.4.1 para compatibilidad.
+
+CÓMO EMPEZAR
+Pulsa JUGAR o Intro. En la plaza puedes hacer clic en un edificio o
+acercarte con WASD y pulsar E. Entra en Operaciones para elegir modo.
+Para tu primera partida, prueba Aventura 01. Si ya jugabas, pulsa
+Continuar en la plaza para recuperar tu partida. Hay una sola ranura.
+Los controles completos y las instrucciones de PC siguen más abajo.
+
+JARDÍN INFINITO   ·   OPERACIONES
+Elige tres especies de tu colección. Incluye una que ataque. Pulsa una
+elegida para quitarla o elige otra para sustituir la más antigua.
+Usa 1, 2 y 3 en combate. Intro inicia la oleada y P abre la pausa.
+
+  Cada 3 oleadas    Elige una de tres mejoras entre 30 combinables.
+  Cada 5 oleadas    Derrota al minijefe y gana chatarra y gemas.
+  Cada 10 oleadas   Un jefe ocupa su lugar. Al vencer cambia el entorno.
+
+Prueba Rebote con proyectiles adicionales o combina hielo y electricidad.
+Los rangos tienen límites. Los premios de cada quinta oleada crecen desde
+25 de chatarra y 1 gema hasta 90 y 6. Se abonan al superar la oleada.
+En pausa, Guardar y volver a la plaza conserva la elección pendiente.
+Al terminar, las mejoras desaparecen. Conservas los recursos, el récord,
+la maestría y tus descubrimientos. Supervivencia mantiene sus propias
+metas de sobres y sus módulos.
+
+FUSIONES   ·   JARDÍN INFINITO
+Pulsa Fusiones en la barra inferior. Si ves la ficha de una planta, ciérrala
+con clic derecho. Prueba Brot-01 con Mentafrost para crear Brote Ártico.
+Se transforma la primera especie, incluso en las casillas ya ocupadas.
+La otra sigue disponible. Solo una fusión puede estar activa a la vez.
+Puedes separarla y probar otra sin perder cartas. Hay 20 combinaciones
+con estadísticas y habilidades propias. El museo da pistas para hallarlas.
+
+MAESTRÍA   ·   COLECCIÓN
+Pulsa C en la plaza, elige una planta y abre Maestría. Cada una de las 28
+plantas progresa del nivel 1 al 100 independientemente de sus evoluciones.
+Mantén la especie activa al final de la oleada. Gana 14 XP más puntos por
+uso, 18 XP por cumplir su objetivo y 16 XP extra cada cinco oleadas.
+Cada nivel cuesta 72 XP. Los objetivos dependen de la función de la planta.
+
+   5   Insignia de dominio          50   Skin de plata
+  10   Marco cromado                60   Estela exclusiva
+  20   Destello                     75   Skin de oro
+  25   Skin de bronce               90   Título de especialista
+  40   Emblema personal            100   Diamante animado y título de maestro
+
+MUSEO   ·   AL SUR DE LA FUENTE
+Consulta el progreso global y de cada sala. Selecciona un objeto para
+ver cómo conseguirlo. Hay plantas, fusiones, bestiario, jefes derrotados,
+reliquias de los seis mundos, cosméticos, trofeos, logros, récords e
+historial. El progreso global cuenta todas las piezas y metas.
+
+Hay 100 logros. Aventura y Combate tienen 20 cada uno, Coleccionismo y
+Jardín Infinito 15 cada uno y Maestrías, Exploración y Secretos 10 cada
+uno. Cada logro entrega una vez 15 de chatarra o 2 gemas. En la sala
+de Logros puedes equiparte la insignia de un logro conseguido.
+
+PESADILLA   ·   OPERACIONES > AVENTURA
+Gana el nivel 10 de un mundo para abrir su versión Pesadilla. Selecciona
+ese mundo y pulsa Pesadilla. Los 60 niveles tienen estrellas separadas
+de las normales. Consulta antes el clima, los poderes de los jefes y el
+límite de especies, despliegues o mejoras. Hay escoltas, emboscadas y
+variantes veloces, acorazadas y espectrales. La primera victoria de cada
+nivel otorga 4 gemas. Cada final de mundo en Pesadilla desbloquea un aura
+para la plaza que puedes cambiar desde el panel de ese mundo.
+
+LABORATORIO EXPERIMENTAL   ·   LABORATORIO
+Combina hasta tres plantas, aunque estén bloqueadas. Prueba sus niveles,
+sus dos evoluciones y las 20 fusiones contra grupos de 1 a 18 objetivos
+de 37 tipos. El DPS muestra el daño por segundo desde el último reinicio.
+Pausa, reinicia o cambia entre 600 rayos y recursos ilimitados. El ensayo
+es gratuito, está aislado del guardado y no concede premios ni maestría.
+
+IMAGEN Y SONIDO
+El inicio animado da paso a la plaza. Hay transiciones de oleada, avisos
+de jefe, celebraciones, transformaciones, efectos de estado y un final
+de Aventura. Usa espacio para omitir las secuencias largas.
+En Ajustes > Gráficos elige calidad baja, media o alta. Puedes reducir el
+movimiento y desactivar cámara, partículas y efectos exigentes.
+En Sonido ajusta por separado música, ambiente y efectos. Hay temas de
+inicio, plaza, cada mundo, combate final, jefes, victoria y derrota, con
+transiciones dinámicas y sonidos por especie. En Web pulsa en el juego
+para activar el audio si el navegador espera una interacción.
+
+GUARDADOS ANTERIORES
+Se conservan las cartas, fragmentos, evoluciones, inventario, estrellas,
+récords y la partida guardada. Los registros nuevos aprovechan los datos
+que existían. Antes se registraba qué jefes habías visto. El contador de
+victorias contra cada jefe empieza en 0.4.0. En Web usa el mismo navegador,
+perfil y dirección. El guardado del navegador es independiente del de PC.
+
+NOVEDADES 0.3.4 · SUPERVIVENCIA
+Pulsa la flor del centro de la barra superior de la plaza o entra en
+Operaciones > Supervivencia > Ver metas. Selecciona una fila para ver
+el jefe, los premios y el contenido posible de los sobres de plantas.
+Las flechas del teclado recorren las metas de diez en diez. Los botones
+de página recorren bloques de 60. La flor crece hasta la oleada 60.
+
+Primera vez que superas cada meta en cualquiera de los cinco mapas
+  10    3 normales
+  20    2 avanzados
+  30    1 élite y 1 de skins
+  40    2 élite
+  50    1 legendario
+  60    1 legendario, 1 élite y 1 de skins
+  70    2 avanzados y 1 de skins
+  80    2 élite y 1 de skins
+  90    1 legendario, 1 élite y 1 de skins
+Las siguientes metas repiten el patrón de 70, 80 y 90 sin límite.
+
+Cada 5 oleadas ganas chatarra. Cada 10 también ganas gemas y eliges
+un módulo para esa partida. Combina módulos o sube de rango uno que
+ya tengas. Cada rango añade el mismo efecto al anterior.
+
+• Tormenta aumenta un 60 % la cadencia de ataque durante 3 segundos
+  cada 6 bajas. Otras 6 bajas renuevan la duración.
+• Escarcha ralentiza a las sombras vulnerables durante 2 segundos cada
+  6 segundos de combate. Infliges un 50 % más de daño a los enemigos
+  ralentizados, también si los frena una planta como Mentafrost.
+• Rebrote restaura 10 PV al núcleo y 20 de integridad a las plantas
+  activas al instalarlo y tras cada oleada. Las rotas requieren reparación.
+
+Los jefes se alternan y hay un jefe secreto cada 30 oleadas. La vida
+enemiga aumenta más deprisa a partir de la 21. En pausa puedes consultar
+tus módulos y las metas. Guardar y salir conserva la elección pendiente.
+
+Los premios se guardan al superar la oleada. Si caes durante la 10, tu
+récord de esa partida es 9. Los sobres de cada meta se ganan una vez
+por perfil. Si ya tenías un récord, recibes los sobres correspondientes
+al actualizar. Al repetir sigues ganando las monedas y el módulo.
+La recompensa final por superar al menos 5 oleadas se conserva, incluido
+el 18 % de probabilidad de un sobre normal adicional.
+
+NOVEDADES 0.3.3
+En la plaza, pulsa B y selecciona un sobre. Los cuatro tipos se guardan
+por separado y todos se consiguen jugando. Cada sobre contiene una planta.
+La tienda de selección conserva sus artículos y precios. No hay micropagos.
+
+En Operaciones puedes consultar los premios incluso de niveles bloqueados.
+El porcentaje junto al sobre indica la probabilidad de ganarlo. Debajo se
+muestran la rareza mínima y las probabilidades de la planta que contiene.
+
+Tipo y nombre               Común  Poco común  Rara  Épica  Legendaria  Mítica
+Normal · Brote               40 %       26 %   17 %   10 %        5 %     2 %
+Avanzado · Prisma               –          –   65 %   25 %        8 %     2 %
+Élite · Eclipse                 –          –      –   80 %       17 %     3 %
+Legendario · Corona solar       –          –      –      –       90 %    10 %
+
+La primera victoria en el nivel 9 de cada mundo garantiza un sobre.
+Mundo          Tipo              Al repetir
+1              Normal                25 %
+2              Normal                20 %
+3 y 4          Avanzado              30 %
+5              Élite                 15 %
+6              Legendario             5 %
+
+Las estrellas de tu perfil siguen contando. Si ya ganaste ese nivel, se
+aplica el porcentaje de repetición. Los sobres de plantas que ya tenías
+siguen siendo normales. Los regalos de bienvenida pendientes se muestran
+por separado y conservan la planta indicada.
+
+En Operaciones > Desafío hay dos pruebas especiales.
+• Cerco de hierro · Defensa central, 8 oleadas. Recibes Magnolia-7 y hay
+  un 50 % de probabilidad de recibir también un sobre Élite.
+• Eclipse neón · Carriles, 10 oleadas. Recibes Loto Polar y hay un 70 %
+  de probabilidad de recibir también un sobre Élite.
+
+Puedes reintentar tras una derrota. La primera victoria cierra el desafío
+para ese perfil aunque no se obtenga el sobre adicional. Las plantas fijas
+siguen las mismas reglas de duplicados y evolución que las de los sobres.
+
+NOVEDADES 0.3.2
+En la plaza pulsa C, elige una planta y selecciona Ver ataque. Puedes
+probar las 28 plantas, incluso las bloqueadas. Pulsa Nivel para cambiarlo
+del 1 al 5, espacio para activar la cámara lenta y las flechas izquierda
+y derecha para cambiar de planta. Esc vuelve a la colección. Los blancos
+de entrenamiento resisten los golpes. Cada demostración empieza a punto
+de activar la habilidad. No gasta rayos ni modifica el progreso.
+
+Treebot agrieta el suelo y levanta rocas en todo su radio. Su escudo
+se ilumina cuando reduce el daño de un sabotaje. Las demás habilidades
+también tienen efectos propios. Los disparos básicos siguen como antes.
+
+RAYOS Y REPARACIONES
+Cada baja normal da 5 rayos y un jefe o minijefe da 70. Cada tres bajas
+cae una batería de 14 rayos que dura 18 s. Al despejar una oleada con
+otra por delante recibes 55 rayos más 6 por el número de la oleada.
+Las cuatro mejoras cuestan el 115 %, 150 %, 180 % y 200 % del precio
+de construcción, con redondeo al rayo más cercano. Llegar a nivel 5
+con Brot-01 cuesta 373 rayos en total, incluida la construcción.
+
+Cada planta reduce el daño recibido entre un 15 % a nivel 1 y un 30 %
+a nivel 5. Durante 0,9 s tras recibir un golpe, los siguientes hacen
+la mitad de daño. El escudo de Treebot reduce el daño otro 35 %.
+
+Acércate y mantén E. Una avería total tarda 2,3 s y cuesta el 25 % de
+la construcción redondeado hacia arriba, antes del descuento del Soldador.
+Una avería parcial cuesta menos. Mientras mantienes la reparación, el
+precio no puede subir. El cobro se hace al terminar y durante 1,5 s
+recibes la mitad del daño. El panel de la planta indica el precio.
+La plaza y los niveles conservan el progreso local de versiones anteriores.
+
+NOVEDADES 0.3.1
+Hay seis plantas nuevas y seis escenarios para las aperturas. Entra en
+Colección con C, selecciona una planta y pulsa Vista previa o Ver
+presentación. E y espacio saltan la animación. Repetir y la vista
+previa no gastan sobres ni conceden cartas.
+
+Rábano R-3      Duplica el daño de cada tercer disparo.
+Bumerrosa       Golpea a la primera y la última sombra a su alcance.
+Loto Polar      Prioriza a la más veloz y congela a las sombras normales.
+Orquídea Eco    Marca un blanco 2 s para que reciba un 20 % más de daño.
+Fénix Solar     Desata una explosión cada cuatro disparos.
+Nébula-9        Al tercer pulso hace retroceder hasta tres sombras.
+                Los jefes y minijefes resisten el retroceso.
+
+El parche conserva el progreso. Los niveles con estrellas ya cuentan
+como superados y conservas todos los sobres que tenías.
+
+Los enemigos ganan vida y velocidad según el nivel, con ajustes según
+el trazado. Los jefes se refuerzan al avanzar de mundo. Helios MK-IV
+emite cinco pulsos, gana un 6 % de daño por pulso adicional y necesita
+0,68 s extra para enfriarse. Tiene un 40 % de bonificación contra jefes
+y minijefes. Voltulip y Helios estrenan efectos de ataque breves.
+Bambú-X conserva el tope de un 25 % de vida del jefe por disparo.
+
+CÓMO INICIAR
+Descomprime el ZIP en una carpeta. En Windows abre MechaBloom.exe.
+En Linux ejecuta ./MechaBloom.x86_64 desde esa carpeta. Conserva
+la subcarpeta motor y consulta la nota de Linux al principio de la guía.
+Ambas versiones son x86-64 y necesitan una GPU compatible con OpenGL 3.3.
+La compilación de Windows de esta alfa no tiene firma digital.
+
+PRIMERA PARTIDA
+1. En la plaza pulsa JUGAR, deja seleccionado Aventura 01 y pulsa Empezar.
+2. Pulsa 1 para elegir Brot-01. Haz clic sobre la hierba junto a una curva.
+   Mantén Mayús al construir para colocar varias plantas. Usa 7 para
+   Voltulip, que golpea en cadena. Cada planta ataca automáticamente.
+3. Pulsa Intro para iniciar. Impide que las sombras lleguen al núcleo azul.
+   Las baterías amarillas se recogen caminando. El ingeniero es invulnerable.
+4. Selecciona una planta y pulsa U para subirla de nivel. Prueba a mejorar
+   Brot-01 hasta nivel 3 para que su disparo perfore varios objetivos.
+5. Acércate a una planta dañada y mantén E. Necesitarás energía. Si llega
+   a cero de integridad deja de atacar, pero conserva las mejoras.
+6. Entre oleadas dispones de 20 segundos. Anticipar la siguiente proporciona
+   hasta 30 de energía. En el laberinto se puede cambiar el recorrido entre
+   oleadas siempre que quede un camino libre.
+
+CONTROLES
+WASD o flechas   Movimiento en ocho direcciones
+E                Interactuar en la plaza o mantener para reparar
+C / B            Colección / sobres en la plaza
+G                Mostrar el emote equipado en la plaza
+1–8              Elegir planta del mazo activo
+Clic izquierdo   Construir, seleccionar o pulsar un control
+Clic derecho     Cancelar o volver
+Intro            Operaciones en la plaza o adelantar oleada en combate
+U                Mejorar la planta seleccionada hasta nivel 5
+P / F            Pausar / alternar entre velocidad normal y doble
+Rueda            Zoom. Arrastra con el botón central para desplazar la cámara
+Espacio          Centrar sobre el ingeniero
+Esc              Cancelar, cerrar un panel o abrir la pausa
+F11              Pantalla completa en escritorio
+
+FUERA DEL COMBATE
+Tienes ocho plantas iniciales. Abre tus sobres gratuitos desde la plaza.
+En Colección elige un mazo, selecciona una planta y luego una ranura.
+Los duplicados dan fragmentos de la misma planta. Se necesitan 9, 8 o 7
+según rareza. La evolución es permanente y manual. Tras dos evoluciones
+puedes guardar duplicados o reciclarlos por 5 de chatarra cada uno.
+
+RECOMPENSAS Y TIENDA
+En Operaciones, selecciona cualquier nivel para consultar sus premios.
+Cada mundo de Aventura tiene cuatro sobres garantizados en la primera
+victoria. Una marca en el sobre indica que ya recibiste la garantía.
+
+Nivel     Tipo       Primera victoria    Al repetir en los mundos 1–6
+1         Normal          100 %          20, 12, 15, 15, 16 y 18 %
+5         Normal          100 %          30 % en todos los mundos
+9         Según mundo     100 %          25, 20, 30, 30, 15 y 5 %
+10        Skin            100 %          10 % en todos los mundos
+
+Los demás niveles de Aventura no dan sobres. Las derrotas no consumen
+la garantía. La chatarra depende también de las bajas. En Misiones
+puedes reclamar otros premios y consultar el bestiario.
+
+Los sobres de plantas ganados en partidas y misiones eligen primero
+la rareza y después una planta de esa rareza. La colección actual no
+influye. Puede salir un duplicado incluso si falta una sola carta.
+Los dos regalos de bienvenida conservan a Cereza Dúo e Iris Plasma.
+
+Solo 30 de los 60 niveles tienen un objeto exclusivo. Puedes repetirlos.
+En Jardines olvidados, el título Rey de la selva está en el nivel 3 al
+10 % y la skin Selva en el nivel 4 al 2 %. Un objeto exclusivo que ya
+tienes aparece marcado y no se vuelve a entregar.
+
+La chatarra sirve para investigar en el laboratorio. Las gemas se ganan
+jugando. Los sobres de selección dejan elegir la planta exacta. Cuestan
+10, 20, 40, 80, 150 y 300 gemas de común a mítica. Si ya tienes la planta,
+el botón indica que vas a recibir un fragmento.
+
+PERSONALIZACIÓN
+En el vestuario hay 30 skins, 20 mascotas, 15 mochilas, 25 títulos, 10
+etiquetas, 10 estelas y 10 emotes. Selecciona un objeto para equiparlo
+o ver dónde conseguirlo. Las mascotas te siguen por la plaza. Ningún
+cosmético modifica el combate.
+
+GUARDADO
+Hay un perfil y una partida en curso. Usa P y Guardar y volver a la plaza.
+La partida se guarda también entre oleadas y aproximadamente cada 15 s.
+Windows   %APPDATA%\Godot\app_userdata\MechaBloom
+Linux     ~/.local/share/godot/app_userdata/MechaBloom
+Web       Almacenamiento local del navegador, separado del PC.
+Los controles de idioma, sonido y música están en el engranaje.
+
+ALCANCE
+Alfa en español e inglés. Incluye seis mundos con diez niveles cada uno
+con variantes Pesadilla y cinco modos. Las rutas se reutilizan con
+variaciones. La dificultad sigue en pruebas. No contiene pagos,
+integración con Steam ni sincronización en la nube. No hay historia.
+
+LICENCIAS
+Motor Godot bajo licencia MIT. Consulta Godot-License.txt y Godot-Copyright.txt.
+Pixelify Sans y Outfit bajo SIL Open Font License. Consulta OFL.txt y
+Outfit-OFL.txt. El arte del juego y las pistas de sintetizador se crearon
+para este proyecto.

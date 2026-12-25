@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "MechaBloom",
+  "short_name": "MechaBloom",
+  "description": "MechaBloom · Evolution",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#0c1c2a",
+  "background_color": "#0c1c2a",
+  "categories": ["games", "strategy"],
+  "icons": [
+    {"src":"icon192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"mask512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
