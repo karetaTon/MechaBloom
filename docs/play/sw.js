@@ -1,10 +1,10 @@
 'use strict';
 // Each export has its own cache. Existing windows keep playing their build
 // until it closes or the player accepts the update on the title screen.
-const assets = {"Godot-Copyright.txt": 100108, "Godot-License.txt": 1149, "OFL.txt": 4488, "Outfit-OFL.txt": 4389, "bank.png": 4204, "icon192.png": 3230, "icon512.png": 7709, "index.audio.position.worklet.js": 2973, "index.audio.worklet.js": 7298, "index.html": 27130, "index.js": 279815, "index.pck": 5641396, "index.wasm": 39514754, "manifest.webmanifest": 570, "mask512.png": 7139, "outfit.ttf": 110884, "pixel.ttf": 79160, "sky.png": 11112, "sprout.png": 366, "touch180.png": 3055};
+const assets = {"Godot-Copyright.txt": 100108, "Godot-License.txt": 1149, "OFL.txt": 4488, "Outfit-OFL.txt": 4389, "bank.png": 4204, "icon192.png": 3230, "icon512.png": 7709, "index.audio.position.worklet.js": 2973, "index.audio.worklet.js": 7298, "index.html": 27823, "index.js": 279815, "index.pck": 5651840, "index.wasm": 39514754, "manifest.webmanifest": 570, "mask512.png": 7139, "outfit.ttf": 110884, "pixel.ttf": 79160, "sky.png": 11112, "sprout.png": 366, "touch180.png": 3055};
 const here = self.registration.scope;
 const base = 'mechabloom:' + new URL(here).pathname + ':';
-const cacheName = base + 'f4081c1ebcf0126d';
+const cacheName = base + 'e4b18d7c33a77480';
 const paths = new Map(Object.keys(assets).map(file=>[new URL(file, here).pathname, file]));
 paths.set(new URL(here).pathname,'index.html');
 const url = file=>new URL(file, here).href;

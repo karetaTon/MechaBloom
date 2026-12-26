@@ -132,7 +132,7 @@ p{margin:8px 0 14px;color:#d0e4e6}
   </div>
  </div>
 </dialog>
-<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5641396, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
+<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5651840, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
 <script>'use strict';
 (()=>{
 const $=id=>document.getElementById(id);
@@ -275,6 +275,18 @@ function erase(key){
   memory.set(key,null);
   try{localStorage.removeItem(key)}catch{warnStorage()}
 }
+// A background tab must release its audio even if rendering is throttled.
+let focused=document.hasFocus();
+function syncAudio(){callback?.('audio',focused&&!document.hidden&&!portrait.matches)}
+function takeFocus(){focused=true;syncAudio()}
+function dropFocus(){focused=false;syncAudio()}
+window.addEventListener('focus',takeFocus);
+window.addEventListener('blur',dropFocus);
+window.addEventListener('pagehide',dropFocus);
+window.addEventListener('pageshow',()=>{focused=document.hasFocus();syncAudio()});
+canvas.addEventListener('pointerdown',()=>{if(!focused)takeFocus()});
+document.addEventListener('visibilitychange',syncAudio);
+portrait.addEventListener('change',syncAudio);
 function pause(){ if(callback) callback('pause') }
 function resetReview(){
   review=null;info=null;$('review').hidden=true;
@@ -318,7 +330,7 @@ window.mechaApp={
     refresh();
   },
   connectGame(events,check,en){
-    callback=events;validate=check;gameReady=true;
+    callback=events;validate=check;gameReady=true;syncAudio();
     readyToExport=!!read(profileKey);
     setLanguage(en);
     if(params.get('install')==='1'&&!standalone) openPanel(en);

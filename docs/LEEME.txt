@@ -1,4 +1,13 @@
-MECHABLOOM   /   ALFA 0.7.1   ·   ACADEMIA
+MECHABLOOM   /   ALFA 0.7.2   ·   ACADEMIA
+
+PRESENTACIÓN DE CARTAS Y SONIDO   ·   0.7.2
+Los drones cortan el sobre y la compuerta se abre de lado a lado.
+Cada rareza tiene su propio escenario y símbolos en movimiento.
+Puedes ver la animación desde Colección, saltarla o repetirla sin
+gastar sobres. El movimiento reducido muestra la carta directamente.
+La música de la plaza se detiene durante la presentación y vuelve
+al salir. Solo suena un tema a la vez. Al cambiar de pestaña o app,
+el sonido se suspende hasta que vuelvas al juego.
 
 PANTALLA ADAPTABLE   ·   0.7.1
 En horizontal, el juego adapta el encuadre al espacio visible al girar

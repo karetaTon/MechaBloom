@@ -1,4 +1,13 @@
-MECHABLOOM   /   ALPHA 0.7.1   ·   ACADEMY
+MECHABLOOM   /   ALPHA 0.7.2   ·   ACADEMY
+
+CARD PRESENTATIONS AND SOUND   ·   0.7.2
+Drones cut the foil and a mechanical iris opens across the screen.
+Each rarity has its own setting and animated symbols. You can watch
+from Collection, skip or replay the animation without using a pack.
+Reduced motion displays the card immediately.
+The plaza theme stops during the presentation and returns when you
+leave. Only one track plays at a time. Switching tabs or apps silences
+the game until you return.
 
 ADAPTIVE DISPLAY   ·   0.7.1
 In landscape, the game fits the visible area when you rotate your
