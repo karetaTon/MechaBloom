@@ -19,9 +19,11 @@
 body,html{width:100%;height:100%;overflow:hidden;margin:0;overscroll-behavior:none;background:var(--ink);font:17px/1.35 Outfit,system-ui,sans-serif;color:var(--text);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 img{image-rendering:pixelated}
-#stage,#status,#rotate{position:fixed;inset:0;display:grid;place-items:center}
-#stage{top:var(--t);bottom:var(--b);left:var(--l);right:var(--r)}
-canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+#stage,#rotate{position:absolute;left:var(--frame-x,0);top:var(--frame-y,0);width:var(--frame-w,100%);height:var(--frame-h,100%);overflow:hidden}
+#stage{padding:var(--t) var(--r) var(--b) var(--l)}
+#rotate,#status{display:grid;place-items:center}
+#status{position:absolute;inset:0}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
 #rotate,#status{background:linear-gradient(180deg,#0d193768,#0d29329c 65%,#0b1927c9),url(sky.png) center/cover,#173c49;image-rendering:pixelated;text-align:center;padding:var(--t) var(--r) var(--b) var(--l);isolation:isolate;touch-action:none}
 #rotate::before,#status::before{content:"";position:absolute;inset:0;z-index:-1;background:url(bank.png) center bottom / cover no-repeat;opacity:.72}
 #status{display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -128,7 +130,7 @@ p{margin:8px 0 14px;color:#d0e4e6}
   </div>
  </div>
 </dialog>
-<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5426976, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
+<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5641396, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
 <script>'use strict';
 (()=>{
 const $=id=>document.getElementById(id);
@@ -136,6 +138,7 @@ const canvas=$('canvas'),panel=$('panel'),stage=$('stage'),portrait=matchMedia('
 const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const params=new URLSearchParams(location.search);
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const touchDevice=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
 const dictionary={
   edition:['ACADEMIA','ACADEMY'],
   app:['App y partidas','App and saves'],
@@ -206,27 +209,48 @@ function setStatus(key){
   if(!loaded) $('phase').textContent=key==='ready'?tr('verifying'):tr(key);
   if(was!==key&&loaded&&key==='ready') notify(tr(key));
 }
+// The visible part of a mobile page changes as Safari/Chrome show their
+// controls. The layout viewport (and 100vh) may still extend behind them.
 let offsetX=0,offsetY=0;
 function fit(){
-  // Use the CSS safe area on both iOS and Android. The extra pixels are
-  // reserved for background art, never for input targets under the notch.
-  const w=window.innerWidth, h=window.innerHeight;
-  if (!w || !h || portrait.matches) return;
-  const r=stage.getBoundingClientRect();
-  const scale=Math.min(r.width/1280,r.height/720);
-  if (!(scale>0)) return;
-  const width=Math.round(w/scale), height=Math.round(h/scale);
-  // Centre on the safe rectangle, even with an inset only at the bottom.
-  const dx=(r.left+r.right-w)*width/(2*w),dy=(r.top+r.bottom-h)*height/(2*h);
+  const view=window.visualViewport;
+  const w=Math.floor(Math.min(innerWidth,view?.width||innerWidth));
+  const h=Math.floor(Math.min(innerHeight,view?.height||innerHeight));
+  if(!w||!h)return;
+  const x=view?.pageLeft??window.scrollX, y=view?.pageTop??window.scrollY;
+  const style=document.documentElement.style;
+  for(const [name,value] of [['frame-w',w],['frame-h',h],['frame-x',x],['frame-y',y]]){
+    const px=value+'px';
+    if(style.getPropertyValue('--'+name)!==px)style.setProperty('--'+name,px);
+  }
+  if(portrait.matches)return;
+  const css=getComputedStyle(stage);
+  const inset=side=>Math.ceil(parseFloat(css['padding'+side])||0);
+  const left=inset('Left'),right=inset('Right');
+  const top=Math.max(inset('Top'),touchDevice?4:0);
+  // Some standalone WebKit versions report zero until after rotation.
+  const bottom=Math.max(inset('Bottom'),touchDevice?(ios?16:8):0);
+  const scale=Math.min((w-left-right)/1280,(h-top-bottom)/720);
+  if(!(scale>0))return;
+  const width=Math.ceil(w/scale), height=Math.ceil(h/scale);
+  const dx=(left-right)*width/(2*w),dy=(top-bottom)*height/(2*h);
   const moved=dx!==offsetX||dy!==offsetY;
   offsetX=dx;offsetY=dy;
   if(canvas.width!==width)canvas.width=width;
   if(canvas.height!==height)canvas.height=height;
   if(moved)callback?.('insets');
 }
-new ResizeObserver(fit).observe(stage);
-window.addEventListener('resize',fit);
-window.visualViewport?.addEventListener('resize',fit);
+let pendingFit=0;
+function requestFit(){
+  if(!pendingFit)pendingFit=requestAnimationFrame(()=>{pendingFit=0;fit()});
+}
+new ResizeObserver(requestFit).observe(stage);
+for(const event of ['resize','orientationchange','pageshow','fullscreenchange']){
+  window.addEventListener(event,requestFit);
+}
+window.visualViewport?.addEventListener('resize',requestFit);
+window.visualViewport?.addEventListener('scroll',requestFit);
+document.addEventListener('visibilitychange',requestFit);
 fit();
 
 function read(key){
@@ -272,14 +296,14 @@ $('install').onclick=async()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('pagehide',pause);
-portrait.addEventListener('change',()=>{if(portrait.matches)pause();else focusGame()});
+portrait.addEventListener('change',()=>{requestFit();if(portrait.matches)pause();else focusGame()});
 canvas.addEventListener('touchcancel',()=>callback?.('cancel'),{capture:true});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>{if(!panel.open)e.preventDefault()},{passive:false});
 
 window.mechaApp={
   get offsetX(){return offsetX},get offsetY(){return offsetY},
-  touch:navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
+  touch:touchDevice,
   startEnglish:params.get('lang')==='en',
   read,store,erase,setLanguage,openPanel,
   allowRestore(allowed){

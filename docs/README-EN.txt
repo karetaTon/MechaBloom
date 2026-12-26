@@ -1,4 +1,11 @@
-MECHABLOOM   /   ALPHA 0.7.0   ·   ACADEMY
+MECHABLOOM   /   ALPHA 0.7.1   ·   ACADEMY
+
+ADAPTIVE DISPLAY   ·   0.7.1
+In landscape, the game fits the visible area when you rotate your
+device or the browser bars change. Controls stay inside the safe area.
+Trees, streams and fireflies fill extra space without repeating the
+plaza or stretching the board. If you have an older version installed,
+open App and saves on the title screen and tap Update when ready.
 
 TOUCH REPAIR   ·   0.6.1
 Move your engineer close and tap Repair above the plant or on its panel.
@@ -13,10 +20,6 @@ detour with Cactín. Mute her voice or confirm Skip tutorial at any time.
 Tap Kala-Bit in the plaza and choose Training battle to replay it.
 Practice resources are temporary. Your profile and current run are safe.
 Use ? to browse all 16 topics.
-
-ADAPTIVE DISPLAY
-Landscape artwork extends to fit the screen. The web app respects safe
-areas reported by the browser. The board and characters keep their shape.
 
 SHADOW TACTICS
 Shadows scout for gaps when a formation holds without change or takes

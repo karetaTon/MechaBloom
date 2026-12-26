@@ -1,4 +1,12 @@
-MECHABLOOM   /   ALFA 0.7.0   ·   ACADEMIA
+MECHABLOOM   /   ALFA 0.7.1   ·   ACADEMIA
+
+PANTALLA ADAPTABLE   ·   0.7.1
+En horizontal, el juego adapta el encuadre al espacio visible al girar
+el móvil o cambiar las barras del navegador. Los controles se mantienen
+dentro de la zona segura. El bosque, los arroyos y las luciérnagas cubren
+el espacio sobrante sin duplicar la plaza ni estirar el tablero.
+Si tienes la versión anterior instalada, abre App y partidas en la
+portada y pulsa Actualizar cuando la descarga esté lista.
 
 REPARACIÓN TÁCTIL   ·   0.6.1
 Acércate con el ingeniero y toca Reparar sobre la planta o en su ficha.
@@ -14,11 +22,6 @@ silenciar la voz u omitir el tutorial con confirmación. Usa el retrato
 de Kala-Bit en la plaza y pulsa Partida de tutorial para repetirlo.
 El entrenamiento usa recursos de prueba. Tu perfil y tu partida en
 curso se conservan. La guía de 16 temas sigue disponible desde ?.
-
-PANTALLA ADAPTABLE
-En horizontal el paisaje se amplía con la pantalla. La versión web
-respeta los márgenes de seguridad que indica el navegador. El tablero,
-la escala de los personajes y los controles conservan sus proporciones.
 
 TÁCTICAS DE LAS SOMBRAS
 Cuando una defensa se mantiene sin cambios o elimina a casi todas las
