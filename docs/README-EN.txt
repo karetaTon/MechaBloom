@@ -1,4 +1,4 @@
-MECHABLOOM   /   ALPHA 0.6.1   ·   AMBUSH
+MECHABLOOM   /   ALPHA 0.7.0   ·   ACADEMY
 
 TOUCH REPAIR   ·   0.6.1
 Move your engineer close and tap Repair above the plant or on its panel.
@@ -7,11 +7,16 @@ away or pausing cancels the repair at no cost. Energy is only spent on
 completion. On desktop, hold E as before.
 
 KALA-BIT   ·   YOUR GUIDE CAT
-New players start with Kala-Bit equipped and a six-step welcome. Go at
-your own pace, mute the voice or press Skip tutorial and confirm. Use
-arrow keys or Enter to advance and Esc to go back. Tap her plaza portrait
-or the ? in combat to browse 16 topics or replay the welcome. Existing
-profiles keep their equipped pet. Kala-Bit is waiting in the Wardrobe.
+Play a two-wave training battle with Kala-Bit. Follow the markers to
+deploy and upgrade Brot-01, move, repair, evolve, fuse and cover a
+detour with Cactín. Mute her voice or confirm Skip tutorial at any time.
+Tap Kala-Bit in the plaza and choose Training battle to replay it.
+Practice resources are temporary. Your profile and current run are safe.
+Use ? to browse all 16 topics.
+
+ADAPTIVE DISPLAY
+Landscape artwork extends to fit the screen. The web app respects safe
+areas reported by the browser. The board and characters keep their shape.
 
 SHADOW TACTICS
 Shadows scout for gaps when a formation holds without change or takes
@@ -26,13 +31,14 @@ Squads back off after a leak and stop appearing at 35 health or lower.
 Bosses on long routes resist bursts. Enemy counts and prizes are unchanged.
 
 FUSIONS   ·   FIVE MODES
-Open Fuse with X or the side button. In Adventure, Nightmare, Survival,
-Roguelite and Challenge spend 65 battle energy to activate one recipe
-per break, including setup. Keep the ability and half of the damage and
-range bonuses. Splitting is free and does not refund energy.
-In Endless Garden switching remains free at any time with full bonuses.
-Bring both cards from any of the 32 recipes. The first species transforms,
-including any plants already on the board. Only one fusion can be active.
+Press X or select Fuse. Bring both cards in your deck. The first species
+transforms across the board. Activate up to three fusions with different
+base species. Keep both cards and reuse ingredients. Recipes cost 50, 75,
+105, 145, 195 or 255 energy based on rarity and ability. Check the price
+in the panel before committing. Splitting is free and does not refund energy.
+Fuse any time in Endless Garden with full bonuses. In other modes fuse
+during setup or between waves with half damage and range bonuses.
+An active fusion on a previous save carries over without a new charge.
 The Museum records discoveries. Try them all for free in the experimental lab.
 
 Young dictator: DonLeroys
@@ -155,7 +161,7 @@ and modules.
 FUSIONS   ·   ENDLESS GARDEN
 Choose Fusions on the bottom bar. Right-click to close a plant panel.
 Try pairing Brot-01 with Mentafrost. The first species transforms across
-the board. The other remains available. Only one fusion can be active
+the board. The other remains available. Up to three fusions can be active
 at a time. Split it to try another without spending either card. Discover
 32 combinations with their own stats and abilities. Look for museum hints.
 

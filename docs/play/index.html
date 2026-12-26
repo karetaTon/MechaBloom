@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MechaBloom">
-<title>MechaBloom · Ambush</title>
+<title>MechaBloom · Academy</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon192.png" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="touch180.png">
@@ -21,7 +21,7 @@ body,html{width:100%;height:100%;overflow:hidden;margin:0;overscroll-behavior:no
 img{image-rendering:pixelated}
 #stage,#status,#rotate{position:fixed;inset:0;display:grid;place-items:center}
 #stage{top:var(--t);bottom:var(--b);left:var(--l);right:var(--r)}
-canvas{display:block;touch-action:none;outline:0;max-width:100%;max-height:100%;aspect-ratio:16/9}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
 #rotate,#status{background:linear-gradient(180deg,#0d193768,#0d29329c 65%,#0b1927c9),url(sky.png) center/cover,#173c49;image-rendering:pixelated;text-align:center;padding:var(--t) var(--r) var(--b) var(--l);isolation:isolate;touch-action:none}
 #rotate::before,#status::before{content:"";position:absolute;inset:0;z-index:-1;background:url(bank.png) center bottom / cover no-repeat;opacity:.72}
 #status{display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -79,7 +79,7 @@ p{margin:8px 0 14px;color:#d0e4e6}
   <div id="status">
     <img class="sprout" src="sprout.png" alt="">
     <div class="brand">MECHA<b>BLOOM</b></div>
-    <div class="edition" data-t="edition">EMBOSCADA</div>
+    <div class="edition" data-t="edition">ACADEMIA</div>
     <div class="loading"><progress id="progress" max="1"></progress><p id="phase" role="status">Cargando…</p></div>
     <button id="retry" hidden data-t="retry"></button>
     <noscript>Activa JavaScript para jugar. Enable JavaScript to play.</noscript>
@@ -89,7 +89,7 @@ p{margin:8px 0 14px;color:#d0e4e6}
  <div class="rot-body">
    <img class="sprout" src="sprout.png" alt="">
    <div class="brand">MECHA<b>BLOOM</b></div>
-   <div class="edition" data-t="edition">EMBOSCADA</div>
+   <div class="edition" data-t="edition">ACADEMIA</div>
    <svg class="phone" viewBox="0 0 94 74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
      <rect x="11" y="25" width="72" height="41" rx="8"/><path d="M75 41v9M16 13Q37 -5 62 12M53 14l11-1-2-10"/>
    </svg>
@@ -128,7 +128,7 @@ p{margin:8px 0 14px;color:#d0e4e6}
   </div>
  </div>
 </dialog>
-<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5408292, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
+<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5426976, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
 <script>'use strict';
 (()=>{
 const $=id=>document.getElementById(id);
@@ -137,7 +137,7 @@ const standalone=matchMedia('(display-mode:standalone)').matches||navigator.stan
 const params=new URLSearchParams(location.search);
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const dictionary={
-  edition:['EMBOSCADA','AMBUSH'],
+  edition:['ACADEMIA','ACADEMY'],
   app:['App y partidas','App and saves'],
   rotate:['Gira el móvil para jugar','Turn your phone to play'],
   retry:['Reintentar','Retry'], close:['Cerrar','Close'],
@@ -206,10 +206,23 @@ function setStatus(key){
   if(!loaded) $('phase').textContent=key==='ready'?tr('verifying'):tr(key);
   if(was!==key&&loaded&&key==='ready') notify(tr(key));
 }
+let offsetX=0,offsetY=0;
 function fit(){
-  const ratio=Math.min(stage.clientWidth/1280,stage.clientHeight/720);
-  canvas.style.width=Math.floor(1280*ratio)+'px';
-  canvas.style.height=Math.floor(720*ratio)+'px';
+  // Use the CSS safe area on both iOS and Android. The extra pixels are
+  // reserved for background art, never for input targets under the notch.
+  const w=window.innerWidth, h=window.innerHeight;
+  if (!w || !h || portrait.matches) return;
+  const r=stage.getBoundingClientRect();
+  const scale=Math.min(r.width/1280,r.height/720);
+  if (!(scale>0)) return;
+  const width=Math.round(w/scale), height=Math.round(h/scale);
+  // Centre on the safe rectangle, even with an inset only at the bottom.
+  const dx=(r.left+r.right-w)*width/(2*w),dy=(r.top+r.bottom-h)*height/(2*h);
+  const moved=dx!==offsetX||dy!==offsetY;
+  offsetX=dx;offsetY=dy;
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
+  if(moved)callback?.('insets');
 }
 new ResizeObserver(fit).observe(stage);
 window.addEventListener('resize',fit);
@@ -265,6 +278,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>{if(!panel.open)e.preventDefault()},{passive:false});
 
 window.mechaApp={
+  get offsetX(){return offsetX},get offsetY(){return offsetY},
   touch:navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
   startEnglish:params.get('lang')==='en',
   read,store,erase,setLanguage,openPanel,
