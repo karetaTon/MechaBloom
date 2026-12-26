@@ -1,4 +1,37 @@
-MECHABLOOM   /   ALPHA 0.5.0   ·   EVOLUTION
+MECHABLOOM   /   ALPHA 0.6.0   ·   AMBUSH
+
+KALA-BIT   ·   YOUR GUIDE CAT
+New players start with Kala-Bit equipped and a six-step welcome. Go at
+your own pace, mute the voice or press Skip tutorial and confirm. Use
+arrow keys or Enter to advance and Esc to go back. Tap her plaza portrait
+or the ? in combat to browse 16 topics or replay the welcome. Existing
+profiles keep their equipped pet. Kala-Bit is waiting in the Wardrobe.
+
+SHADOW TACTICS
+Shadows scout for gaps when a formation holds without change or takes
+down most enemies early.
+• Flank. Yellow arrows show a detour. The counter shows how many shadows
+  arrive before the squad. Guard the exit. The detour stays reserved
+  until the end of the wave.
+• Rush. Red groups accelerate. Combine area damage with frost.
+• Escort. The captain in the blue ring protects nearby shadows. Stun
+  the captain to interrupt the protection.
+Squads back off after a leak and stop appearing at 35 health or lower.
+Bosses on long routes resist bursts. Enemy counts and prizes are unchanged.
+
+FUSIONS   ·   FIVE MODES
+Open Fuse with X or the side button. In Adventure, Nightmare, Survival,
+Roguelite and Challenge spend 65 battle energy to activate one recipe
+per break, including setup. Keep the ability and half of the damage and
+range bonuses. Splitting is free and does not refund energy.
+In Endless Garden switching remains free at any time with full bonuses.
+Bring both cards from any of the 32 recipes. The first species transforms,
+including any plants already on the board. Only one fusion can be active.
+The Museum records discoveries. Try them all for free in the experimental lab.
+
+Young dictator: DonLeroys
+
+NEW IN 0.5.0   ·   EVOLUTION
 
 Open My profile in the plaza to cycle favorite plants, frame, background
 and particles. The trophies by the museum light up after your first win
@@ -118,7 +151,7 @@ Choose Fusions on the bottom bar. Right-click to close a plant panel.
 Try pairing Brot-01 with Mentafrost. The first species transforms across
 the board. The other remains available. Only one fusion can be active
 at a time. Split it to try another without spending either card. Discover
-20 combinations with their own stats and abilities. Look for museum hints.
+32 combinations with their own stats and abilities. Look for museum hints.
 
 MASTERY   ·   COLLECTION
 Press C in the plaza, pick a plant and open Mastery. Each of the 28 plants
@@ -153,7 +186,7 @@ unlocks a plaza aura that you can equip on the world panel.
 
 EXPERIMENTAL LAB   ·   LABORATORY
 Try up to three plants at once, including locked species. Change levels,
-try both evolutions or test any of the 20 fusions. Choose from 37 enemy
+try both evolutions or test any of the 32 fusions. Choose from 37 enemy
 types and set the target count from 1 to 18. DPS measures damage per
 second since reset. Pause, reset instantly or switch between 600 energy
 and unlimited energy. This free test has its own state and awards no

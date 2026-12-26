@@ -1,4 +1,41 @@
-MECHABLOOM   /   ALFA 0.5.0   ·   EVOLUCIÓN
+MECHABLOOM   /   ALFA 0.6.0   ·   EMBOSCADA
+
+KALA-BIT   ·   TU GATA GUÍA
+Las partidas nuevas empiezan con Kala-Bit equipada. La bienvenida tiene
+seis pasos. Avanza a tu ritmo, silencia la voz o pulsa Omitir tutorial
+y confirma. Usa las flechas o Intro para avanzar y Esc para volver.
+Su retrato en la plaza y el botón ? de combate abren la guía de 16 temas.
+Puedes repetir la bienvenida desde allí. Si ya tenías una partida, tu
+mascota sigue equipada y Kala-Bit te espera en el Vestuario.
+
+TÁCTICAS DE LAS SOMBRAS
+Cuando una defensa se mantiene sin cambios o elimina a casi todas las
+sombras muy pronto, las siguientes pueden buscar un punto débil.
+• Flanqueo. Las flechas amarillas avisan del camino alternativo y el
+  contador indica cuántas sombras faltan antes de que entre el grupo.
+  Cubre el final del desvío. Se reserva hasta que acaba la oleada.
+• Carga. Los grupos rojos aceleran. Combina daño de área con hielo.
+• Escolta. El capitán del círculo azul protege a las sombras cercanas.
+  Si lo aturdes, la protección se interrumpe.
+El director afloja tras una filtración. Con 35 de vida o menos deja
+de enviar escuadras especiales. Los jefes de rutas largas resisten
+mejor las ráfagas. No cambia el número de premios ni el de enemigos.
+
+FUSIONES   ·   CINCO MODOS
+Abre Fusión con X o con el botón lateral. En Aventura, Pesadilla,
+Supervivencia, Roguelite y Desafío, activar una receta cuesta 65 rayos
+de la partida. Puedes activar una por pausa entre oleadas, incluida la
+preparación inicial. Conserva su habilidad y la mitad de los bonos de
+daño y alcance. Separar es gratis y no devuelve los rayos.
+En el Jardín sigue siendo gratis, con los bonos completos y cambio libre.
+Hay 32 parejas. Incluye ambas cartas en el equipo y se transformará
+la primera especie de la receta, incluso si ya la has colocado. Solo
+puedes tener una fusión activa. El Museo registra los descubrimientos.
+El Laboratorio experimental permite probar todas sin gastar recursos.
+
+Joven dictador: DonLeroys
+
+NOVEDADES 0.5.0   ·   EVOLUCIÓN
 
 En la plaza abre Mi perfil. Cambia las tres plantas del escaparate,
 el marco, el paisaje y los efectos. Los trofeos junto al museo se
@@ -123,7 +160,7 @@ Pulsa Fusiones en la barra inferior. Si ves la ficha de una planta, ciérrala
 con clic derecho. Prueba Brot-01 con Mentafrost para crear Brote Ártico.
 Se transforma la primera especie, incluso en las casillas ya ocupadas.
 La otra sigue disponible. Solo una fusión puede estar activa a la vez.
-Puedes separarla y probar otra sin perder cartas. Hay 20 combinaciones
+Puedes separarla y probar otra sin perder cartas. Hay 32 combinaciones
 con estadísticas y habilidades propias. El museo da pistas para hallarlas.
 
 MAESTRÍA   ·   COLECCIÓN
@@ -161,7 +198,7 @@ para la plaza que puedes cambiar desde el panel de ese mundo.
 
 LABORATORIO EXPERIMENTAL   ·   LABORATORIO
 Combina hasta tres plantas, aunque estén bloqueadas. Prueba sus niveles,
-sus dos evoluciones y las 20 fusiones contra grupos de 1 a 18 objetivos
+sus dos evoluciones y las 32 fusiones contra grupos de 1 a 18 objetivos
 de 37 tipos. El DPS muestra el daño por segundo desde el último reinicio.
 Pausa, reinicia o cambia entre 600 rayos y recursos ilimitados. El ensayo
 es gratuito, está aislado del guardado y no concede premios ni maestría.
@@ -395,7 +432,7 @@ jugando. Los sobres de selección dejan elegir la planta exacta. Cuestan
 el botón indica que vas a recibir un fragmento.
 
 PERSONALIZACIÓN
-En el vestuario hay 30 skins, 20 mascotas, 15 mochilas, 25 títulos, 10
+En el vestuario hay 30 skins, 21 mascotas, 15 mochilas, 25 títulos, 10
 etiquetas, 10 estelas y 10 emotes. Selecciona un objeto para equiparlo
 o ver dónde conseguirlo. Las mascotas te siguen por la plaza. Ningún
 cosmético modifica el combate.
