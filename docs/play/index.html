@@ -132,8 +132,164 @@ p{margin:8px 0 14px;color:#d0e4e6}
   </div>
  </div>
 </dialog>
-<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5652704, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
-<script>'use strict';
+<script>const gameConfig={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 5654416, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};</script>
+<script>// The audio thread owns one music cursor. Replacing the buffer discards the
+// previous song, including any loop. The other cursor is for wind or machinery.
+class MechaBloomMixer {
+  constructor(rate) {
+    this.ramp = Math.max(1, Math.round(rate * .035));
+    this.voices = [null, null];
+  }
+  accept({slot, frames, gain, loop}) {
+    if (slot !== 0 && slot !== 1) return;
+    if (frames === null) this.voices[slot] = null;
+    else if (frames !== undefined) {
+      this.voices[slot] = frames.length ? {frames, gain, loop, index:0, level:0} : null;
+    } else if (this.voices[slot]) this.voices[slot].gain = gain;
+  }
+  render(out) {
+    out.fill(0);
+    for (let slot = 0; slot < this.voices.length; ++slot) {
+      const v = this.voices[slot];
+      if (!v) continue;
+      const n = v.frames.length;
+      for (let i=0; i<out.length; ++i) {
+        if (v.index === n) {
+          if (!v.loop) { this.voices[slot]=null; break; }
+          v.index=0;
+        }
+        v.level += (v.gain-v.level) * (4/this.ramp);
+        out[i] += v.frames[v.index++] * v.level;
+      }
+    }
+  }
+}
+if (typeof registerProcessor === 'function') {
+  registerProcessor('mechabloom-score', class extends AudioWorkletProcessor {
+    constructor() {
+      super();
+      this.mix = new MechaBloomMixer(sampleRate);
+      this.port.onmessage = ({data}) => this.mix.accept(data);
+    }
+    process(inputs, outputs) { this.mix.render(outputs[0][0]); return true; }
+  });
+}
+
+// The Godot Web build sends track changes here. No music AudioBufferSourceNodes
+// or HTML players are created, even when a song loops or a decode completes late.
+function createScore() {
+  let context, master, ready, post, allowed=false;
+  const slots=[{key:''}, {key:''}], cache=new Map();
+  function clear(slot) {
+    slots[slot]={key:''};
+    post?.({slot,frames:null});
+  }
+  function stop() {
+    clear(0);
+    clear(1);
+  }
+  function enable(on) {
+    allowed=on;
+    if (master) master.gain.value=on?1:0;
+    if (!on) stop();
+    else if (context?.state==='interrupted') context.resume().catch(()=>{});
+  }
+  // A standalone WebKit page can lose network access after it has loaded.
+  // Read its installed files directly, including the audio-thread module.
+  async function installed(file) {
+    try {
+      if (window.caches) {
+        const response=await window.caches.match(new URL(file,document.baseURI));
+        if (response?.ok) return response;
+      }
+    } catch {}
+    return null;
+  }
+  async function readClip(file) {
+    return await installed(file) || fetch(file);
+  }
+  async function connect() {
+    if (context.audioWorklet && typeof AudioWorkletNode==='function') {
+      try {
+        const file='score-mixer.js';
+        const cached=await installed(file);
+        // A data URL stays local even when WebKit refuses blob: modules
+        // in airplane mode. This is the packaged processor, never user input.
+        const source=cached ? 'data:text/javascript;charset=utf-8,'+encodeURIComponent(await cached.text()) : file;
+        await context.audioWorklet.addModule(source);
+        const node=new AudioWorkletNode(context,'mechabloom-score',{
+          numberOfInputs:0, numberOfOutputs:1, outputChannelCount:[1]
+        });
+        node.connect(master);
+        post=msg=>node.port.postMessage(msg);
+        return;
+      } catch (error) {
+        console.warn('Using main-thread audio mixer',error);
+      }
+    }
+    // Local, non-HTTPS previews and older browsers without AudioWorklet.
+    const node=context.createScriptProcessor(4096,0,1);
+    const mix=new MechaBloomMixer(context.sampleRate);
+    post=msg=>mix.accept(msg);
+    node.onaudioprocess=e=>mix.render(e.outputBuffer.getChannelData(0));
+    node.connect(master);
+  }
+  function unlock() {
+    if (!allowed) return;
+    if (!context) {
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if (!Audio) return;
+      context=new Audio({latencyHint:'interactive'});
+      master=context.createGain();
+      master.connect(context.destination);
+      ready=connect();
+      for (let i=0;i<2;++i) if(slots[i].key) load(i,slots[i]);
+    }
+    if (context.state!=='running') context.resume().catch(()=>{});
+  }
+  function samples(key) {
+    if (!cache.has(key)) {
+      const pending=readClip('sound-'+key+'.mp3').then(response=>{
+        if (!response.ok) throw Error(key+' '+response.status);
+        return response.arrayBuffer();
+      }).then(bytes=>context.decodeAudioData(bytes)).then(buf=>buf.getChannelData(0));
+      cache.set(key,pending);
+      if (cache.size>3) cache.delete(cache.keys().next().value);
+    }
+    return cache.get(key);
+  }
+  async function load(slot,request) {
+    try {
+      const [frames]=await Promise.all([samples(request.key),ready]);
+      // A newer scene, mute, panel or tab change invalidates this exact request.
+      if (request!==slots[slot] || !allowed) return;
+      post({slot,frames,gain:request.gain,loop:!request.key.startsWith('fx')});
+    } catch (error) {
+      cache.delete(request.key);
+      if (request===slots[slot]) clear(slot);
+      console.warn('Could not decode game audio',error);
+    }
+  }
+  function set(slot,key,gain) {
+    if (!allowed) return;
+    const old=slots[slot];
+    if (key===old.key) {
+      if (key && old.gain!==gain) {
+        old.gain=gain;
+        post?.({slot,gain});
+      }
+      return;
+    }
+    clear(slot);
+    if (!key) return;
+    const request={key,gain};
+    slots[slot]=request;
+    if (context) load(slot,request);
+  }
+  return {enable,unlock,stop,clear,selectClip:set};
+}
+
+'use strict';
 (()=>{
 const $=id=>document.getElementById(id);
 const canvas=$('canvas'),panel=$('panel'),stage=$('stage'),portrait=matchMedia('(orientation:portrait)');
@@ -275,17 +431,45 @@ function erase(key){
   memory.set(key,null);
   try{localStorage.removeItem(key)}catch{warnStorage()}
 }
-// A background tab must release its audio even if rendering is throttled.
-let focused=document.hasFocus();
-function syncAudio(){callback?.('audio',focused&&!document.hidden&&!portrait.matches)}
-function takeFocus(){focused=true;syncAudio()}
+// The app panel, loading screen and inactive copies never own audio.
+// Close the mixer gate directly, even if the engine has stopped drawing.
+const score=createScore();
+let focused=document.hasFocus(),otherCopy=false,soundOn=false;
+let channel;
+try {channel=new BroadcastChannel('mechabloom-audio')} catch {}
+function syncAudio(){
+  const on=!!(loaded && gameReady && focused && !otherCopy && !document.hidden &&
+    !panel.open && !portrait.matches && !updating);
+  if(on===soundOn)return;
+  soundOn=on;
+  score.enable(on);
+  callback?.('audio',on);
+}
+function takeFocus(){
+  focused=true;
+  otherCopy=false;
+  if(!document.hidden)channel?.postMessage('active');
+  syncAudio();
+}
 function dropFocus(){focused=false;syncAudio()}
+if(channel)channel.onmessage=({data})=>{
+  if(data==='active'){otherCopy=true;syncAudio()}
+};
+function interact(){
+  if(!focused || otherCopy)takeFocus();
+  if(soundOn)score.unlock();
+}
+for(const event of ['pointerdown','touchend','click','keydown']){
+  window.addEventListener(event,interact,{capture:true,passive:true});
+}
 window.addEventListener('focus',takeFocus);
 window.addEventListener('blur',dropFocus);
 window.addEventListener('pagehide',dropFocus);
-window.addEventListener('pageshow',()=>{focused=document.hasFocus();syncAudio()});
-canvas.addEventListener('pointerdown',()=>{if(!focused)takeFocus()});
-document.addEventListener('visibilitychange',syncAudio);
+window.addEventListener('pageshow',()=>document.hasFocus()?takeFocus():dropFocus());
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && document.hasFocus())takeFocus();
+  else syncAudio();
+});
 portrait.addEventListener('change',syncAudio);
 function pause(){ if(callback) callback('pause') }
 function resetReview(){
@@ -297,13 +481,14 @@ function openPanel(en){
   resetReview();
   panel.scrollTop=0;
   if(!panel.open)panel.showModal();
+  syncAudio();
   if(registration&&!registration.waiting) registration.update().catch(()=>{});
 }
 function focusGame(){
   if(!panel.open&&!portrait.matches)canvas.focus({preventScroll:true});
 }
 $('close').onclick=()=>panel.close();
-panel.onclose=()=>{resetReview();focusGame()};
+panel.onclose=()=>{resetReview();focusGame();syncAudio()};
 $('portraitApp').onclick=()=>openPanel(english);
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault();installer=e;refresh() });
 window.addEventListener('appinstalled',()=>{installer=null;refresh()});
@@ -320,7 +505,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>{if(!panel.open)e.preventDefault()},{passive:false});
 
 window.mechaApp={
-  ios,
+  ios,score,
   get offsetX(){return offsetX},get offsetY(){return offsetY},
   touch:touchDevice,
   startEnglish:params.get('lang')==='en',
@@ -331,10 +516,11 @@ window.mechaApp={
     refresh();
   },
   connectGame(events,check,en){
-    callback=events;validate=check;gameReady=true;syncAudio();
+    callback=events;validate=check;gameReady=true;
     readyToExport=!!read(profileKey);
     setLanguage(en);
     if(params.get('install')==='1'&&!standalone) openPanel(en);
+    syncAudio();
     if(portrait.matches||document.hidden)pause();
   },
   renameDeck(value,en){
@@ -434,7 +620,7 @@ function reloadVersion(){
 }
 $('update').onclick=()=>{
   if(registration?.waiting){
-    pause();updating=true;
+    pause();updating=true;syncAudio();
     registration.waiting.postMessage('apply');
   }
 };
@@ -524,7 +710,7 @@ async function start(){
   }});
   loaded=true;
   $('status').hidden=true;
-  fit();focusGame();
+  fit();focusGame();syncAudio();
   if(network!=='verifying')notify(tr(network));
 }
 start().catch(fail);

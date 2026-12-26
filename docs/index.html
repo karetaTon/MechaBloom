@@ -36,10 +36,32 @@ nav button:first-child:not([aria-pressed=true]){background:#20384a;color:#fff7dc
 <figure><img id="shot" src="place-es.png" alt="Kala-Bit señala dónde colocar a Brot-01 en la primera oleada"><video id="apertura" src="apertura.mp4" preload="none" controls playsinline hidden></video><video id="overgrowth" src="overgrowth.mp4" preload="none" controls playsinline hidden></video><video id="infinito" src="infinito.mp4" preload="none" controls playsinline hidden></video><video id="ataques" src="ataques.mp4" preload="none" controls playsinline hidden></video><nav aria-label="Galería"><button data-view="place-es" aria-pressed="true">Kala-Bit</button><button data-view="tactics-es" aria-pressed="false">Prioridad</button><button data-view="powers-es" aria-pressed="false">Poderes</button><button data-view="profile-es" aria-pressed="false">Perfil</button><button data-view="lobby-es" aria-pressed="false">Plaza</button><button data-view="flank-es" aria-pressed="false">Flanqueo</button><button data-view="title-es" aria-pressed="false">Inicio</button><button data-view="garden-es" aria-pressed="false">Jardín</button><button data-view="cross-es" aria-pressed="false">Fusión</button><button data-view="apertura" aria-pressed="false">▶︎ Treebot</button><button data-view="overgrowth" aria-pressed="false">▶︎ Overgrowth</button><button data-view="infinito" aria-pressed="false">▶︎ Infinito</button><button data-view="ataques" aria-pressed="false">▶︎ Ataques</button></nav></figure></section><footer><div><strong>Descargas</strong><small>PC de 64 bits · APK de prueba ARM64</small></div><div class="row"><a download href="MechaBloom-Windows.zip">↓ Windows</a><a download href="MechaBloom-Linux.zip">↓ Linux</a><a download href="MechaBloom-Android.apk">↓ Android</a><a download href="MechaBloom-PWA.zip">↓ PWA · ZIP</a></div></footer><details><summary>iPhone, Android y partidas guardadas</summary><p>En el iPhone abre Jugar en navegador con Safari. Pulsa Compartir y Añadir a pantalla de inicio. En Android usa Instalar aplicación. Abre el icono con conexión hasta que indique que ya puedes jugar sin red.</p><p>Si vienes de otra web, abre App y partidas en la pantalla inicial anterior y exporta una copia. Impórtala aquí desde el icono instalado. Cada instalación guarda su propio progreso. El APK es una versión de prueba independiente.</p></details></main>
 <script>
 const shot=document.querySelector('#shot');
+// The gallery must give up sound before the game loads, including on iOS
+// when this page remains in memory or the installed app is already open.
+const previews=document.querySelectorAll('video');
+let musicChannel;
+function pausePreviews(){
+ for(const video of previews)video.pause();
+}
+try{
+ musicChannel=new BroadcastChannel('mechabloom-audio');
+ musicChannel.onmessage=({data})=>{if(data==='active')pausePreviews()};
+}catch{}
+for(const video of previews){
+ video.addEventListener('play',()=>{
+  if(document.hidden){video.pause();return}
+  for(const other of previews)if(other!==video)other.pause();
+  musicChannel?.postMessage('active');
+ });
+}
+for(const link of document.querySelectorAll('a'))link.addEventListener('click',pausePreviews);
+window.addEventListener('pagehide',pausePreviews);
+window.addEventListener('blur',pausePreviews);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pausePreviews()});
 for(const b of document.querySelectorAll('button'))b.onclick=()=>{
  const id=b.dataset.view;
  const active=document.getElementById(id);
- for(const video of document.querySelectorAll('video')){
+ for(const video of previews){
    video.hidden=video!==active;
    if(video.hidden)video.pause();
  }

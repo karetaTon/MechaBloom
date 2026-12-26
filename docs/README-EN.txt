@@ -1,12 +1,14 @@
 MECHABLOOM   /   ALPHA 0.7.2   ·   ACADEMY
 
-IPHONE AND IPAD   ·   0.7.2 iOS 2
-If your first tap is PLAY, the plaza theme is the first music you hear.
-If you open Settings or Credits first, the title theme stops when you tap
-PLAY. Kala-Bit finishes her welcome before the music starts.
-To update an installed app, go online and open “App and saves” on the
-title screen. Tap “Update” when available. The bottom right corner
-will show “0.7.2 iOS 2”.
+BROWSER AND INSTALLED APP AUDIO   ·   0.7.2 Web 3
+Music stops during installation and while “App and saves” is open.
+Each scene replaces the previous track. Ambience has a separate volume
+control in Settings → Audio. If you have multiple game tabs open, tap
+the one you want to hear. Gallery videos pause when you leave the page.
+On iPhone and iPad, tapping PLAY first takes you straight to the plaza
+theme. Kala-Bit finishes her welcome before the music starts.
+To update the installed app, go online and open “App and saves”.
+Tap “Update” and check for “0.7.2 Web 3” at the bottom right of the title.
 
 CARD PRESENTATIONS AND SOUND   ·   0.7.2
 Drones cut the foil and a mechanical iris opens across the screen.
@@ -98,7 +100,7 @@ On iPhone or iPad, open the game link in Safari, tap Share, Add to Home
 Screen, then Add. If prompted, keep Open as Web App enabled. On Android,
 use Install app in the browser menu. No developer account is required.
 
-Launch from the icon while online for the first download (about 45 MB).
+Launch from the icon while online for the first download (about 49 MB).
 In App and saves, look for “Ready to play offline”. Turn your phone
 sideways to play. In portrait you can check the download or manage
 backups. To update, go online and tap Update when offered in this panel.

@@ -1,12 +1,15 @@
 MECHABLOOM   /   ALFA 0.7.2   ·   ACADEMIA
 
-IPHONE Y IPAD   ·   0.7.2 iOS 2
-Si el primer toque es JUGAR, se oye directamente el tema de la plaza.
-Si abres primero Ajustes o Créditos, el tema de la portada se detiene
-al pulsar JUGAR. Kala-Bit termina el saludo antes de que entre la música.
-Para actualizar la app instalada, abre «App y partidas» en la portada
-con conexión a internet y pulsa «Actualizar» cuando aparezca.
-En la esquina inferior derecha verás «0.7.2 iOS 2».
+SONIDO EN NAVEGADOR Y APP INSTALADA   ·   0.7.2 Web 3
+La música se detiene durante la descarga y al abrir «App y partidas».
+Cada escena sustituye el tema anterior. El ambiente tiene un volumen
+independiente en Ajustes → Sonido. Si abres otra pestaña del juego,
+toca la que quieres escuchar. Los vídeos se pausan al salir de la web.
+En iPhone y iPad, al pulsar JUGAR como primer toque entras directamente
+con el tema de la plaza. Kala-Bit tiene prioridad durante la bienvenida.
+Para actualizar la app instalada, abre «App y partidas» con conexión
+a internet y pulsa «Actualizar». Comprueba que la portada indique
+«0.7.2 Web 3» en la esquina inferior derecha.
 
 PRESENTACIÓN DE CARTAS Y SONIDO   ·   0.7.2
 Los drones cortan el sobre y la compuerta se abre de lado a lado.
@@ -110,7 +113,7 @@ déjalo activado. En Android usa Instalar aplicación desde el navegador.
 No hace falta Xcode ni una cuenta de desarrollador.
 
 Abre MechaBloom desde el icono con conexión la primera vez. Descargará
-unos 45 MB. En «App y partidas» comprueba que aparezca «Listo para jugar
+unos 49 MB. En «App y partidas» comprueba que aparezca «Listo para jugar
 sin conexión». Al girar el móvil en horizontal verás el juego completo.
 En vertical puedes consultar la descarga y tus copias. Para actualizar,
 vuelve a conectarte y pulsa Actualizar cuando aparezca en ese panel.
