@@ -1,4 +1,10 @@
-MECHABLOOM   /   ALFA 0.6.0   ·   EMBOSCADA
+MECHABLOOM   /   ALFA 0.6.1   ·   EMBOSCADA
+
+REPARACIÓN TÁCTIL   ·   0.6.1
+Acércate con el ingeniero y toca Reparar sobre la planta o en su ficha.
+La llave de la derecha también funciona con un toque. Pulsa Parar para
+cancelar. Si te alejas o pausas, la reparación se interrumpe sin coste.
+Solo pagas al completarla. En PC sigue funcionando mantener pulsada E.
 
 KALA-BIT   ·   TU GATA GUÍA
 Las partidas nuevas empiezan con Kala-Bit equipada. La bienvenida tiene
@@ -87,7 +93,7 @@ En combate, toca una carta y luego una casilla de césped. También puedes
 arrastrar sobre el mapa con la carta seleccionada y soltar para plantar.
 Toca la carta de nuevo para cancelar. Separa o junta dos dedos para el
 zoom y desplázalos para mover la cámara. Toca el minimapa para volver.
-Acércate a una planta dañada y mantén pulsada la llave de la derecha.
+Acércate y toca Reparar o la llave de la derecha una vez.
 La reparación cuesta los mismos rayos que en PC. Si pasas a otra app
 o giras en vertical durante el combate, la partida se pone en pausa.
 

@@ -1,4 +1,10 @@
-MECHABLOOM   /   ALPHA 0.6.0   ·   AMBUSH
+MECHABLOOM   /   ALPHA 0.6.1   ·   AMBUSH
+
+TOUCH REPAIR   ·   0.6.1
+Move your engineer close and tap Repair above the plant or on its panel.
+You can also tap the wrench on the right. Tap Stop to cancel. Walking
+away or pausing cancels the repair at no cost. Energy is only spent on
+completion. On desktop, hold E as before.
 
 KALA-BIT   ·   YOUR GUIDE CAT
 New players start with Kala-Bit equipped and a six-step welcome. Go at
@@ -75,7 +81,7 @@ Drag to walk or use the joystick. Tap a building to enter. Tap a card,
 then a grass tile, or drag over the field with a card selected and
 release to plant. Tap the card again to cancel. Pinch to zoom and move
 both fingers to pan. Tap the minimap to reset. Walk close to a damaged
-plant and hold the wrench on the right. Repairs cost the same energy as
+plant and tap Repair or the wrench. Repairs cost the same energy as
 on PC. Switching apps or rotating to portrait pauses active combat.
 
 Saves are local. Safari and the installed app can have separate saves.
