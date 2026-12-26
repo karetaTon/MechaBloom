@@ -1,5 +1,13 @@
 MECHABLOOM   /   ALPHA 0.7.2   ·   ACADEMY
 
+IPHONE AND IPAD   ·   0.7.2 iOS 2
+If your first tap is PLAY, the plaza theme is the first music you hear.
+If you open Settings or Credits first, the title theme stops when you tap
+PLAY. Kala-Bit finishes her welcome before the music starts.
+To update an installed app, go online and open “App and saves” on the
+title screen. Tap “Update” when available. The bottom right corner
+will show “0.7.2 iOS 2”.
+
 CARD PRESENTATIONS AND SOUND   ·   0.7.2
 Drones cut the foil and a mechanical iris opens across the screen.
 Each rarity has its own setting and animated symbols. You can watch

@@ -1,5 +1,13 @@
 MECHABLOOM   /   ALFA 0.7.2   ·   ACADEMIA
 
+IPHONE Y IPAD   ·   0.7.2 iOS 2
+Si el primer toque es JUGAR, se oye directamente el tema de la plaza.
+Si abres primero Ajustes o Créditos, el tema de la portada se detiene
+al pulsar JUGAR. Kala-Bit termina el saludo antes de que entre la música.
+Para actualizar la app instalada, abre «App y partidas» en la portada
+con conexión a internet y pulsa «Actualizar» cuando aparezca.
+En la esquina inferior derecha verás «0.7.2 iOS 2».
+
 PRESENTACIÓN DE CARTAS Y SONIDO   ·   0.7.2
 Los drones cortan el sobre y la compuerta se abre de lado a lado.
 Cada rareza tiene su propio escenario y símbolos en movimiento.
